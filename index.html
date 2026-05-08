@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta
+    name="description"
+    content="A fast offline parking management demo using HTML, CSS, JavaScript, and LocalStorage."
+  />
+
+  <title>ParkFlow | Parking Management Demo</title>
+
+  <link rel="stylesheet" href="./styles/globals.css" />
+  <link rel="stylesheet" href="./features/dashboard/dashboard.css" />
+  <link rel="stylesheet" href="./features/parking-slots/parking-slots.css" />
+  <link rel="stylesheet" href="./features/vehicle-entry/vehicle-entry.css" />
+  <link rel="stylesheet" href="./features/vehicle-exit/vehicle-exit.css" />
+  <link rel="stylesheet" href="./features/reports/reports.css" />
+  <link rel="stylesheet" href="./features/settings/settings.css" />
+
+  <script type="module" src="./app.js" defer></script>
+</head>
+
+<body>
+  <noscript>
+    <div class="noscript">
+      This parking system demo requires JavaScript to run.
+    </div>
+  </noscript>
+
+  <section class="login-screen" id="login-screen">
+    <form class="login-card" id="login-form">
+      <div class="brand login-brand">
+        <div class="brand-mark" aria-hidden="true">P</div>
+        <div>
+          <h1>ParkFlow</h1>
+          <p>Admin access</p>
+        </div>
+      </div>
+
+      <label>
+        <span class="field-label">Username</span>
+        <input class="form-input" name="username" type="text" autocomplete="username" required />
+      </label>
+
+      <label>
+        <span class="field-label">Password</span>
+        <input class="form-input" name="password" type="password" autocomplete="current-password" required />
+      </label>
+
+      <button class="primary-button full-width" type="submit">Login</button>
+      <div class="login-error" id="login-error" role="alert"></div>
+    </form>
+  </section>
+
+  <div class="app-shell auth-hidden" id="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">P</div>
+
+        <div>
+          <h1>ParkFlow</h1>
+          <p>Smart parking control</p>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" type="button" data-view="dashboard">
+          Dashboard
+        </button>
+
+        <button class="nav-item" type="button" data-view="parking-slots">
+          Parking Slots
+        </button>
+
+        <button class="nav-item" type="button" data-view="vehicle-entry">
+          Staff Entry
+        </button>
+
+        <button class="nav-item" type="button" data-view="vehicle-exit">
+          Staff Exit
+        </button>
+
+        <button class="nav-item" type="button" data-view="reports">
+          Reports
+        </button>
+
+        <button class="nav-item" type="button" data-view="settings">
+          Data Configuration
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>Local SQLite Mode</span>
+        <button class="logout-button" id="logout-button" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Parking Management System</p>
+          <h2 id="page-title">Parking Overview</h2>
+          <p id="page-description">
+            Monitor parking slots, vehicle movement, and daily activity.
+          </p>
+        </div>
+
+      </header>
+
+      <section class="view active" id="dashboard-view" data-page="dashboard">
+        <section class="kpi-grid" aria-label="Parking summary">
+          <article class="kpi-card">
+            <span>Total Slots</span>
+            <strong id="kpi-total-slots">0</strong>
+            <small>All parking zones</small>
+          </article>
+
+          <article class="kpi-card">
+            <span>Available</span>
+            <strong id="kpi-available-slots">0</strong>
+            <small>Ready for parking</small>
+          </article>
+
+          <article class="kpi-card">
+            <span>Occupied</span>
+            <strong id="kpi-occupied-slots">0</strong>
+            <small>Currently parked</small>
+          </article>
+
+          <article class="kpi-card">
+            <span>Reserved</span>
+            <strong id="kpi-reserved-slots">0</strong>
+            <small>Pre-booked slots</small>
+          </article>
+        </section>
+
+        <section class="dashboard-layout">
+          <div class="dashboard-main-column">
+            <article class="panel dashboard-preview-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Parking Slot Preview</h3>
+                  <p>Quick view of the first active slots. Use Parking Slots for the full list.</p>
+                </div>
+
+                <div class="legend" aria-label="Parking slot legend">
+                  <span><i class="legend-dot available"></i>Available</span>
+                  <span><i class="legend-dot occupied"></i>Occupied</span>
+                  <span><i class="legend-dot reserved"></i>Reserved</span>
+                  <span><i class="legend-dot maintenance"></i>Maintenance</span>
+                </div>
+              </div>
+
+              <div class="parking-grid" id="dashboard-parking-grid"></div>
+            </article>
+
+            <article class="panel dashboard-activity-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Recent Activity</h3>
+                  <p>Latest entry and exit logs.</p>
+                </div>
+              </div>
+
+              <div class="activity-list" id="recent-activity-list"></div>
+            </article>
+          </div>
+
+          <aside class="dashboard-side-column">
+            <article class="panel dashboard-distribution-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Slot Distribution</h3>
+                  <p>Live status mix across all parking slots.</p>
+                </div>
+              </div>
+
+              <div class="slot-distribution" id="slot-distribution" aria-live="polite"></div>
+            </article>
+
+            <article class="panel dashboard-quick-entry-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Quick Entry</h3>
+                  <p>Assign a vehicle to the next available slot.</p>
+                </div>
+              </div>
+
+              <form class="quick-form" id="quick-entry-form">
+                <label>
+                  <span class="field-label">Plate Number</span>
+                  <input
+                    class="form-input"
+                    id="quick-plate-number"
+                    type="text"
+                    placeholder="ABC-1234"
+                    autocomplete="off"
+                    required
+                  />
+                </label>
+
+                <label>
+                  <span class="field-label">Vehicle Type</span>
+                  <select class="form-input" id="quick-vehicle-type" data-vehicle-type-select required>
+                    <option value="Car">Car</option>
+                    <option value="Motorcycle">Motorcycle</option>
+                    <option value="Van">Van</option>
+                  </select>
+                </label>
+
+                <button class="primary-button full-width" type="submit">
+                  Assign Slot
+                </button>
+              </form>
+            </article>
+          </aside>
+        </section>
+      </section>
+
+      <section class="view" id="parking-slots-view" data-page="parking-slots">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Parking Slots</h3>
+              <p>View all slots and their current status.</p>
+            </div>
+          </div>
+
+          <div class="slot-overview-filters" id="parking-slot-filters"></div>
+          <div class="parking-grid" id="parking-slots-grid"></div>
+        </article>
+      </section>
+
+      <section class="view" id="vehicle-entry-view" data-page="vehicle-entry">
+        <article class="panel form-panel">
+          <div class="panel-header">
+            <div>
+              <h3>Staff Entry</h3>
+              <p>Record a vehicle entering the parking area.</p>
+            </div>
+          </div>
+
+          <form class="stacked-form" id="vehicle-entry-form">
+            <label>
+              <span class="field-label">Plate Number</span>
+              <input
+                class="form-input"
+                id="entry-plate-number"
+                type="text"
+                placeholder="ABC-1234"
+                autocomplete="off"
+                required
+              />
+            </label>
+
+            <label>
+              <span class="field-label">Vehicle Type</span>
+              <select class="form-input" id="entry-vehicle-type" data-vehicle-type-select required>
+                <option value="Car">Car</option>
+                <option value="Motorcycle">Motorcycle</option>
+                <option value="Van">Van</option>
+              </select>
+            </label>
+
+            <button class="primary-button" type="submit">
+              Record Entry
+            </button>
+          </form>
+        </article>
+      </section>
+
+      <section class="view" id="vehicle-exit-view" data-page="vehicle-exit">
+        <article class="panel form-panel">
+          <div class="panel-header">
+            <div>
+              <h3>Staff Exit</h3>
+              <p>Search a plate number and clear its assigned slot.</p>
+            </div>
+          </div>
+
+          <form class="stacked-form" id="vehicle-exit-form">
+            <label>
+              <span class="field-label">Plate Number</span>
+              <input
+                class="form-input"
+                id="exit-plate-number"
+                type="text"
+                placeholder="ABC-1234"
+                autocomplete="off"
+                required
+              />
+            </label>
+
+            <button class="primary-button" type="submit">
+              Record Exit
+            </button>
+          </form>
+
+          <div class="result-card" id="exit-result" hidden></div>
+        </article>
+      </section>
+
+      <section class="view" id="reports-view" data-page="reports">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>Reports</h3>
+              <p>Review parking activity and transaction history.</p>
+            </div>
+
+            <button class="secondary-button" id="clear-demo-data-button" type="button">
+              Reset Demo Data
+            </button>
+          </div>
+
+          <section class="report-summary-grid" id="report-summary-grid" aria-label="Report summary"></section>
+
+          <div class="report-controls">
+            <input
+              class="form-input"
+              id="report-search"
+              type="search"
+              placeholder="Search plate number"
+            />
+
+            <select class="form-input" id="report-action-filter">
+              <option value="all">All actions</option>
+              <option value="entry">Entry</option>
+              <option value="exit">Exit</option>
+            </select>
+
+            <input class="form-input" id="report-date-filter" type="date" />
+          </div>
+
+          <div class="table-wrap">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th>Plate Number</th>
+                  <th>Vehicle Type</th>
+                  <th>Slot</th>
+                  <th>Action</th>
+                  <th>Fee</th>
+                  <th>Time</th>
+                </tr>
+              </thead>
+              <tbody id="reports-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="report-pagination">
+            <span id="report-page-info">Page 1 of 1</span>
+            <div>
+              <button class="secondary-button" id="report-prev-page" type="button">Previous</button>
+              <button class="secondary-button" id="report-next-page" type="button">Next</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="settings-view" data-page="settings">
+        <section class="configuration-layout">
+          <div class="configuration-main">
+            <div class="configuration-tabs" role="tablist" aria-label="Data configuration sections">
+              <button class="configuration-tab active" type="button" data-config-tab="facility">Facility</button>
+              <button class="configuration-tab" type="button" data-config-tab="billing">Rates & Billing</button>
+              <button class="configuration-tab" type="button" data-config-tab="vehicle-types">Vehicle Types</button>
+              <button class="configuration-tab" type="button" data-config-tab="parking-slots">Parking Slots</button>
+            </div>
+
+            <article class="panel configuration-panel active" data-config-panel="facility">
+              <form class="settings-form" id="facility-settings-form">
+                <div class="panel-header">
+                  <div>
+                    <h3>Facility Information</h3>
+                    <p>Core operating data for this parking facility.</p>
+                  </div>
+                </div>
+
+                <label>
+                  <span class="field-label">Facility name</span>
+                  <input class="form-input" name="facilityName" type="text" required />
+                </label>
+
+                <label>
+                  <span class="field-label">Facility location</span>
+                  <input class="form-input" name="facilityLocation" type="text" required />
+                </label>
+
+                <button class="primary-button" type="submit">Save Facility</button>
+                <div class="settings-feedback" data-settings-feedback="facility" role="status"></div>
+              </form>
+            </article>
+
+            <article class="panel configuration-panel" data-config-panel="billing">
+              <form class="settings-form" id="billing-settings-form">
+                <div class="panel-header">
+                  <div>
+                    <h3>Rates & Billing</h3>
+                    <p>Hourly rates are configured per vehicle type.</p>
+                  </div>
+                </div>
+
+                <label>
+                  <span class="field-label">Minimum billable hours</span>
+                  <input class="form-input" name="minimumBillableHours" type="number" min="1" step="1" required />
+                </label>
+
+                <label>
+                  <span class="field-label">Grace period minutes</span>
+                  <input class="form-input" name="gracePeriodMinutes" type="number" min="0" step="1" required />
+                </label>
+
+                <div class="configuration-note">
+                  <strong>Vehicle-based billing</strong>
+                  <span>Hourly rates come from active Vehicle Types.</span>
+                </div>
+
+                <button class="primary-button" type="submit">Save Billing Rules</button>
+                <div class="settings-feedback" data-settings-feedback="billing" role="status"></div>
+              </form>
+            </article>
+
+            <article class="panel configuration-panel" data-config-panel="vehicle-types">
+              <div class="panel-header">
+                <div>
+                  <h3>Vehicle Types</h3>
+                  <p>Manage active vehicle options and hourly rates.</p>
+                </div>
+              </div>
+
+              <form class="vehicle-type-form" id="vehicle-type-form">
+                <input class="form-input" name="name" type="text" placeholder="Name" required />
+                <input class="form-input" name="hourlyRate" type="number" min="0.01" step="0.01" placeholder="Hourly rate" required />
+                <button class="primary-button" type="submit">Add Type</button>
+              </form>
+
+              <div class="vehicle-type-list" id="vehicle-type-list"></div>
+              <div class="settings-feedback" data-settings-feedback="vehicle-types" role="status"></div>
+            </article>
+
+            <article class="panel configuration-panel" data-config-panel="parking-slots">
+              <div class="slot-management" id="slot-management"></div>
+            </article>
+          </div>
+
+          <aside class="panel configuration-summary" id="configuration-summary"></aside>
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

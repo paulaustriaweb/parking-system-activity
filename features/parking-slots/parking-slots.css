@@ -1,0 +1,311 @@
+.parking-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.parking-slot {
+  min-width: 0;
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent),
+    #0f0f11;
+  transition:
+    border-color var(--transition-fast),
+    background var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.parking-slot:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+}
+
+.parking-slot-header {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.parking-slot-id,
+.parking-slot-zone,
+.parking-slot-status,
+.parking-slot-plate {
+  overflow-wrap: anywhere;
+}
+
+.parking-slot-id {
+  color: var(--text-main);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.parking-slot-zone {
+  color: var(--text-soft);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.parking-slot-body {
+  display: grid;
+  gap: 4px;
+}
+
+.parking-slot-status {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.parking-slot-plate {
+  min-height: 16px;
+  color: var(--text-soft);
+  font-size: 12px;
+}
+
+.parking-slot-line {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--status-maintenance);
+}
+
+.parking-slot.available {
+  border-color: rgba(34, 197, 94, 0.42);
+}
+
+.parking-slot.available .parking-slot-line {
+  background: var(--status-available);
+}
+
+.parking-slot.occupied {
+  border-color: rgba(239, 68, 68, 0.42);
+}
+
+.parking-slot.occupied .parking-slot-line {
+  background: var(--status-occupied);
+}
+
+.parking-slot.reserved {
+  border-color: rgba(234, 179, 8, 0.42);
+}
+
+.parking-slot.reserved .parking-slot-line {
+  background: var(--status-reserved);
+}
+
+.parking-slot.maintenance {
+  border-color: rgba(113, 113, 122, 0.52);
+  opacity: 0.78;
+}
+
+.parking-slot.maintenance .parking-slot-line {
+  background: var(--status-maintenance);
+}
+
+.slot-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.slot-badge.available {
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--status-available);
+}
+
+.slot-badge.occupied {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--status-occupied);
+}
+
+.slot-badge.reserved {
+  background: rgba(234, 179, 8, 0.12);
+  color: var(--status-reserved);
+}
+
+.slot-badge.maintenance {
+  background: rgba(113, 113, 122, 0.14);
+  color: var(--text-muted);
+}
+
+.empty-state {
+  padding: 28px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.018);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.empty-state strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text-main);
+  font-size: 15px;
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.slot-management {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.slot-overview-filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 150px 150px;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.slot-management-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.slot-management-header h4 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 16px;
+}
+
+.slot-management-header p {
+  margin: 4px 0 0;
+  color: var(--text-soft);
+  font-size: 12px;
+}
+
+.slot-management-form,
+.slot-management-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 150px auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.slot-management-toolbar {
+  grid-template-columns: minmax(180px, 1fr) 150px 150px;
+}
+
+.slot-management-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.014);
+}
+
+.slot-management-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+.slot-management-table th,
+.slot-management-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-soft);
+  font-size: 12px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.slot-management-table th {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.slot-management-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.slot-management-table strong {
+  color: var(--text-main);
+  font-size: 13px;
+}
+
+.slot-management-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.slot-management-empty td {
+  padding: 22px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.slot-management-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.slot-management-pagination {
+  display: flex;
+  gap: 8px;
+}
+
+.slot-management-feedback {
+  min-height: 18px;
+  color: var(--status-available);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.slot-management-feedback.error {
+  color: var(--status-occupied);
+}
+
+@media (max-width: 860px) {
+  .slot-overview-filters,
+  .slot-management-form,
+  .slot-management-toolbar,
+  .slot-management-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .slot-management-footer {
+    display: grid;
+  }
+}

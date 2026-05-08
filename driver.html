@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkFlow | Driver Portal</title>
+  <link rel="stylesheet" href="./styles/globals.css" />
+  <link rel="stylesheet" href="./features/driver/driver.css" />
+  <script type="module" src="./features/driver/driver.js" defer></script>
+</head>
+<body>
+  <main class="driver-shell">
+    <header class="driver-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">P</div>
+        <div>
+          <h1>ParkFlow</h1>
+          <p id="facility-location">Driver portal</p>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow">Public Parking Access</p>
+        <h2 id="facility-name">Parking Portal</h2>
+      </div>
+    </header>
+
+    <section class="driver-grid">
+      <article class="panel driver-card driver-card-availability">
+        <div class="panel-header">
+          <div>
+            <h3>Availability</h3>
+            <p>Current parking capacity.</p>
+          </div>
+        </div>
+        <div class="driver-summary-grid" id="availability-summary"></div>
+      </article>
+
+      <article class="panel driver-card driver-card-rates">
+        <div class="panel-header">
+          <div>
+            <h3>Parking Rules & Rates</h3>
+            <p>Mock billing only. No real payment is collected.</p>
+          </div>
+        </div>
+        <div class="driver-rates" id="driver-rates"></div>
+      </article>
+
+      <article class="panel driver-card driver-card-request">
+        <div class="panel-header">
+          <div>
+            <h3>Request Parking</h3>
+            <p>Enter your plate and vehicle type to receive a slot.</p>
+          </div>
+        </div>
+        <form class="driver-form" id="parking-request-form">
+          <label>
+            <span class="field-label">Plate Number</span>
+            <input class="form-input" name="plateNumber" type="text" placeholder="ABC-1234" required />
+          </label>
+          <label>
+            <span class="field-label">Vehicle Type</span>
+            <select class="form-input" name="vehicleType" id="driver-vehicle-type" required></select>
+          </label>
+          <button class="primary-button" type="submit">Request Slot</button>
+        </form>
+        <div class="driver-feedback" id="request-feedback" role="status"></div>
+        <div class="driver-ticket" id="assigned-ticket" hidden></div>
+      </article>
+
+      <article class="panel driver-card driver-card-payment">
+        <div class="panel-header">
+          <div>
+            <h3>Mock Payment / Exit</h3>
+            <p>Look up your active session and mark it as paid.</p>
+          </div>
+        </div>
+        <form class="driver-form" id="payment-form">
+          <label>
+            <span class="field-label">Plate Number</span>
+            <input class="form-input" name="plateNumber" type="text" placeholder="ABC-1234" required />
+          </label>
+          <button class="secondary-button" type="submit">Check Fee</button>
+        </form>
+        <div class="driver-feedback" id="payment-feedback" role="status"></div>
+        <div class="driver-ticket" id="payment-summary" hidden></div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

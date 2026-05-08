@@ -1,0 +1,153 @@
+export const SLOT_STATUSES = Object.freeze({
+  AVAILABLE: "available",
+  OCCUPIED: "occupied",
+  RESERVED: "reserved",
+  MAINTENANCE: "maintenance",
+});
+
+export const VEHICLE_TYPES = Object.freeze({
+  CAR: "Car",
+  MOTORCYCLE: "Motorcycle",
+  VAN: "Van",
+});
+
+export const initialSlots = Object.freeze([
+  {
+    id: "A1",
+    zone: "A",
+    status: SLOT_STATUSES.AVAILABLE,
+    plateNumber: null,
+    vehicleType: null,
+    entryTime: null,
+  },
+  {
+    id: "A7",
+    zone: "A",
+    status: SLOT_STATUSES.AVAILABLE,
+    plateNumber: null,
+    entryTime: null,
+  },
+  {
+    id: "A2",
+    zone: "A",
+    status: SLOT_STATUSES.AVAILABLE,
+    plateNumber: null,
+    vehicleType: null,
+    entryTime: null,
+  },
+  {
+    id: "A3",
+    zone: "A",
+    status: SLOT_STATUSES.AVAILABLE,
+    plateNumber: null,
+    vehicleType: null,
+    entryTime: null,
+  },
+  {
+    id: "A4",
+    zone: "A",
+    status: SLOT_STATUSES.RESERVED,
+    plateNumber: null,
+    vehicleType: VEHICLE_TYPES.CAR,
+    entryTime: null,
+  },
+  {
+    id: "A5",
+    zone: "A",
+    status: SLOT_STATUSES.AVAILABLE,
+    plateNumber: null,
+    vehicleType: null,
+    entryTime: null,
+  },
+  {
+    id: "A6",
+    zone: "A",
+    status: SLOT_STATUSES.AVAILABLE,
+    plateNumber: null,
+    vehicleType: null,
+    entryTime: null,
+  },
+  {
+    id: "B1",
+    zone: "B",
+    status: SLOT_STATUSES.AVAILABLE,
+    plateNumber: null,
+    vehicleType: null,
+    entryTime: null,
+  },
+  {
+    id: "B2",
+    zone: "B",
+    status: SLOT_STATUSES.AVAILABLE,
+    plateNumber: null,
+    vehicleType: null,
+    entryTime: null,
+  },
+  {
+    id: "B3",
+    zone: "B",
+    status: SLOT_STATUSES.MAINTENANCE,
+    plateNumber: null,
+    vehicleType: null,
+    entryTime: null,
+  },
+  {
+    id: "B4",
+    zone: "B",
+    status: SLOT_STATUSES.AVAILABLE,
+    plateNumber: null,
+    vehicleType: null,
+    entryTime: null,
+  },
+  {
+    id: "B5",
+    zone: "B",
+    status: SLOT_STATUSES.RESERVED,
+    plateNumber: null,
+    vehicleType: VEHICLE_TYPES.CAR,
+    entryTime: null,
+  },
+  {
+    id: "B6",
+    zone: "B",
+    status: SLOT_STATUSES.AVAILABLE,
+    plateNumber: null,
+    vehicleType: null,
+    entryTime: null,
+  },
+  {
+    id: "C1",
+    zone: "C",
+    status: SLOT_STATUSES.AVAILABLE,
+    plateNumber: null,
+    vehicleType: null,
+    entryTime: null,
+  }
+]);
+
+export const initialActivityLogs = Object.freeze([
+//   {
+//     id: "log-001",
+//     plateNumber: "ABC-1234",
+//     vehicleType: VEHICLE_TYPES.CAR,
+//     slotId: "A2",
+//     action: "entry",
+//     timestamp: "2026-05-01T08:15:00+08:00",
+//   },
+//   {
+//     id: "log-002",
+//     plateNumber: "NJK-8080",
+//     vehicleType: VEHICLE_TYPES.VAN,
+//     slotId: "A5",
+//     action: "entry",
+//     timestamp: "2026-05-01T09:05:00+08:00",
+//   },
+//   {
+//     id: "log-003",
+//     plateNumber: "TRK-5512",
+//     vehicleType: VEHICLE_TYPES.MOTORCYCLE,
+//     slotId: "B2",
+//     action: "entry",
+//     timestamp: "2026-05-01T09:40:00+08:00",
+//   },
+]);

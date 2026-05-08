@@ -1,0 +1,281 @@
+.dashboard-layout {
+  align-items: start;
+}
+
+.dashboard-main-column,
+.dashboard-side-column {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.dashboard-preview-panel,
+.dashboard-activity-panel,
+.dashboard-quick-entry-panel,
+.dashboard-distribution-panel {
+  align-self: start;
+}
+
+.slot-distribution {
+  min-height: 240px;
+}
+
+.slot-distribution-loading {
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.slot-distribution-spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid rgba(113, 113, 122, 0.22);
+  border-top-color: var(--accent-gold);
+  border-radius: 999px;
+  animation: slotDistributionSpin 760ms linear infinite;
+}
+
+.slot-distribution-chart {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.slot-distribution-chart.animate .slot-distribution-donut {
+  animation: slotDistributionReveal 680ms ease-out both;
+}
+
+.slot-distribution-donut {
+  width: min(100%, 180px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--slot-distribution-gradient));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.slot-distribution-center {
+  width: 58%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  border: 1px solid var(--border-soft);
+  border-radius: 50%;
+  background: var(--bg-card);
+  text-align: center;
+}
+
+.slot-distribution-center strong {
+  color: var(--text-main);
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.slot-distribution-center span {
+  margin-top: 5px;
+  color: var(--text-soft);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.slot-distribution-legend {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot-distribution-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.slot-distribution-item span {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slot-distribution-item strong {
+  flex: 0 0 auto;
+  color: var(--text-main);
+  font-size: 13px;
+}
+
+.slot-distribution-item small {
+  color: var(--text-soft);
+  font-size: 12px;
+}
+
+.slot-distribution-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+}
+
+.slot-distribution-dot.available {
+  background: var(--status-available);
+}
+
+.slot-distribution-dot.occupied {
+  background: var(--status-occupied);
+}
+
+.slot-distribution-dot.reserved {
+  background: var(--status-reserved);
+}
+
+.slot-distribution-dot.maintenance {
+  background: var(--status-maintenance);
+}
+
+.slot-distribution-empty {
+  min-height: 180px;
+  display: grid;
+  place-content: center;
+}
+
+.activity-list {
+  display: grid;
+  gap: 12px;
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.activity-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.activity-content {
+  min-width: 0;
+}
+
+.activity-title {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.activity-meta {
+  margin: 4px 0 0;
+  color: var(--text-soft);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.activity-badge {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.activity-badge.entry {
+  background: rgba(34, 197, 94, 0.12);
+  color: var(--status-available);
+}
+
+.activity-badge.exit {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--status-occupied);
+}
+
+.activity-badge.reserve,
+.activity-badge.reserved {
+  background: rgba(234, 179, 8, 0.12);
+  color: var(--status-reserved);
+}
+
+.dashboard-preview-panel {
+  align-self: start;
+  min-height: auto;
+}
+
+#dashboard-parking-grid {
+  grid-template-columns: repeat(auto-fit, minmax(118px, 150px));
+  justify-content: start;
+  align-items: stretch;
+}
+
+#dashboard-parking-grid .parking-slot {
+  min-height: 104px;
+}
+
+.dashboard-layout .parking-grid {
+  align-content: start;
+}
+
+.kpi-card:nth-child(2) strong {
+  color: var(--status-available);
+}
+
+.kpi-card:nth-child(3) strong {
+  color: var(--status-occupied);
+}
+
+.kpi-card:nth-child(4) strong {
+  color: var(--status-reserved);
+}
+
+@keyframes slotDistributionSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slotDistributionReveal {
+  from {
+    opacity: 0;
+    transform: rotate(-32deg) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@media (max-width: 1100px) {
+  .dashboard-side-column {
+    order: 1;
+  }
+
+  .dashboard-main-column {
+    order: 2;
+  }
+
+  .dashboard-preview-panel {
+    min-height: auto;
+  }
+}

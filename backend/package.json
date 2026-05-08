@@ -1,0 +1,19 @@
+{
+  "name": "parkflow-backend",
+  "version": "0.1.0",
+  "description": "Express and SQLite backend foundation for the ParkFlow parking system.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:seed": "node src/seed.js",
+    "db:reset": "node src/seed.js --reset"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.9.1",
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
